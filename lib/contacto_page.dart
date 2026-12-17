@@ -138,7 +138,7 @@ class ContactoPage extends StatelessWidget {
         'title': 'Instagram',
         'subtitle': isEn ? 'Follow my work' : 'Sigue mi trabajo',
         'detail': '@programacionjj',
-        'url': 'https://www.instagram.com/programacionjj',
+        'url': 'https://www.instagram.com/programacion_jj',
       },
     ];
 

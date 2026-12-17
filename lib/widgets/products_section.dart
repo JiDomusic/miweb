@@ -23,30 +23,37 @@ class ProductsSection extends StatefulWidget {
 
 class _ProductsSectionState extends State<ProductsSection> {
   final _bellaColorController = PageController();
-  final _reservasController = PageController();
+  final _jukeboxController = PageController();
   int _bellaColorPage = 0;
-  int _reservasPage = 0;
+  int _jukeboxPage = 0;
   Timer? _bellaColorTimer;
-  Timer? _reservasTimer;
+  Timer? _jukeboxTimer;
 
   static const _whatsappBase = 'https://wa.me/3413363551';
   static const _instagramUrl = 'https://www.instagram.com/programacion_jj';
   static const _instagramReelUrl = 'https://www.instagram.com/reel/DWCBR1hEXZw/?igsh=MWhkcGtiZTdjYXJieA==';
 
+  /// Las dos fotos de barbero (banco de imágenes) salieron: mostraban un local
+  /// ajeno, no el producto. En su lugar va el landing propio de Juke-Box.
   final _bellaColorImages = const [
     'assets/images/bellacolor_promo_new.jpg',
     'assets/images/bellacolor3.jpg',
     'assets/images/bellacolor2.jpg',
     'assets/images/bellacolor_vertical.png',
-    'assets/images/barberia1.png',
-    'assets/images/barberia2.png',
+    'assets/images/jukebox_landing1.jpg',
+    'assets/images/jukebox_landing2.jpg',
   ];
 
-  final _reservasImages = const [
-    'assets/images/reservas_logo.jpg',
-    'assets/images/reservas_config.jpg',
-    'assets/images/reservas_gratis.jpg',
-    'assets/images/reservas_sodita.jpg',
+  // Reserva JJ ya no tiene carrusel: va una sola foto del landing nuevo,
+  // clickeable, con el link debajo.
+
+  /// Juke-Box va con su PROPIO landing, el de la paleta de colores
+  /// ("Probá la luz" / "Elegí tu corte como elegías un tema").
+  /// Antes acá había una foto de un barbero de banco de imágenes, que no
+  /// mostraba el producto ni el branding.
+  final _jukeboxImages = const [
+    'assets/images/jukebox_landing1.jpg',
+    'assets/images/jukebox_landing2.jpg',
   ];
 
   @override
@@ -64,10 +71,10 @@ class _ProductsSectionState extends State<ProductsSection> {
             curve: Curves.easeInOut);
       }
     });
-    _reservasTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (_reservasController.hasClients) {
-        final next = (_reservasPage + 1) % _reservasImages.length;
-        _reservasController.animateToPage(next,
+    _jukeboxTimer = Timer.periodic(const Duration(seconds: 6), (_) {
+      if (_jukeboxController.hasClients) {
+        final next = (_jukeboxPage + 1) % _jukeboxImages.length;
+        _jukeboxController.animateToPage(next,
             duration: const Duration(milliseconds: 500),
             curve: Curves.easeInOut);
       }
@@ -77,9 +84,9 @@ class _ProductsSectionState extends State<ProductsSection> {
   @override
   void dispose() {
     _bellaColorTimer?.cancel();
-    _reservasTimer?.cancel();
+    _jukeboxTimer?.cancel();
     _bellaColorController.dispose();
-    _reservasController.dispose();
+    _jukeboxController.dispose();
     super.dispose();
   }
 
@@ -130,14 +137,21 @@ class _ProductsSectionState extends State<ProductsSection> {
           SizedBox(height: isDesktop ? 50 : 32),
 
           // Product cards
+          // Tope de ancho: sin esto, en un monitor grande cada tarjeta se iba
+          // a 900 px y las capturas de celular quedaban desproporcionadas.
           isDesktop
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _buildReservasCard(isDesktop, isEn)),
-                    const SizedBox(width: 32),
-                    Expanded(child: _buildBellaColorCard(isDesktop, isEn)),
-                  ],
+              ? Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 980),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: _buildReservasCard(isDesktop, isEn)),
+                        const SizedBox(width: 32),
+                        Expanded(child: _buildBellaColorCard(isDesktop, isEn)),
+                      ],
+                    ),
+                  ),
                 )
               : Column(
                   children: [
@@ -146,6 +160,43 @@ class _ProductsSectionState extends State<ProductsSection> {
                     _buildBellaColorCard(isDesktop, isEn),
                   ],
                 ),
+
+          SizedBox(height: isDesktop ? 50 : 32),
+          Text(
+            isEn ? 'FOR BARBERS & LADY BARBERS' : 'PARA BARBEROS Y LADY BARBER',
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.muted,
+              letterSpacing: 2,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            isEn
+                ? 'Juke Box Reserva - For barbers & lady barbers'
+                : 'Juke Box Reserva - Para barberos y lady barber',
+            style: GoogleFonts.inter(
+              fontSize: isDesktop ? 36 : 28,
+              fontWeight: FontWeight.w600,
+              color: AppColors.ink,
+              letterSpacing: -1,
+              height: 1.2,
+            ),
+          ),
+          SizedBox(height: isDesktop ? 50 : 32),
+
+          // Acotada y centrada: es una captura de celular. A ancho completo
+          // con proporción 9/16 quedaba enorme en desktop y la imagen se
+          // estiraba al triple de su tamaño real.
+          Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: isDesktop ? 460 : double.infinity,
+              ),
+              child: _buildJukeBoxCard(isDesktop, isEn),
+            ),
+          ),
         ],
       ),
     );
@@ -169,80 +220,30 @@ class _ProductsSectionState extends State<ProductsSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Image carousel
+          // UNA sola foto del landing nuevo, sin carrusel: se toca y abre
+          // reserva-jj.web.app. Antes rotaban 5 capturas y el que miraba no
+          // llegaba a ver ninguna entera.
           ClipRRect(
             borderRadius:
                 const BorderRadius.vertical(top: Radius.circular(20)),
-            child: AspectRatio(
-              aspectRatio: 9 / 16,
-              child: Stack(
-                children: [
-                  PageView.builder(
-                    controller: _reservasController,
-                    onPageChanged: (i) =>
-                        setState(() => _reservasPage = i),
-                    itemCount: _reservasImages.length,
-                    itemBuilder: (context, i) {
-                      return MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: GestureDetector(
-                          onTap: () => _showImageDialog(_reservasImages[i]),
-                          child: Image.asset(
-                            _reservasImages[i],
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  // Dots indicator
-                  Positioned(
-                    bottom: 12,
-                    left: 0,
-                    right: 0,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(
-                        _reservasImages.length,
-                        (i) => Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          width: _reservasPage == i ? 24 : 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: _reservasPage == i
-                                ? Colors.white
-                                : Colors.white.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                      ),
+            // Alto FIJO en vez de proporción 9/16: son capturas de celular y
+            // en una tarjeta ancha de escritorio el 9/16 las estiraba a más de
+            // 1500 px de alto, mostrando solo el encabezado enorme.
+            child: SizedBox(
+              height: isDesktop ? 380 : 300,
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => _launchURL('https://reserva-jj.web.app/'),
+                  child: Container(
+                    color: const Color(0xFFFBF8F3),
+                    child: Image.asset(
+                      'assets/images/reservas_landing1.jpg',
+                      fit: BoxFit.contain,
+                      width: double.infinity,
                     ),
                   ),
-                  // Navigation arrows
-                  Positioned(
-                    left: 8,
-                    top: 0,
-                    bottom: 0,
-                    child: Center(child: _carouselArrow(Icons.chevron_left, () {
-                      _reservasController.previousPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    })),
-                  ),
-                  Positioned(
-                    right: 8,
-                    top: 0,
-                    bottom: 0,
-                    child: Center(child: _carouselArrow(Icons.chevron_right, () {
-                      _reservasController.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    })),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -271,15 +272,29 @@ class _ProductsSectionState extends State<ProductsSection> {
                 ),
                 const SizedBox(height: 16),
 
-                // Title
-                Text(
-                  'Reservas JJ',
-                  style: GoogleFonts.inter(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.ink,
-                    letterSpacing: -0.5,
-                  ),
+                // Title + logo nuevo de la marca (el JJ RESERVA en rojo pleno,
+                // el mismo que usa el landing).
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/images/logo_reservas_jj_nuevo.png',
+                      height: 38,
+                      filterQuality: FilterQuality.high,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Reservas JJ',
+                        style: GoogleFonts.inter(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -381,8 +396,11 @@ class _ProductsSectionState extends State<ProductsSection> {
           ClipRRect(
             borderRadius:
                 const BorderRadius.vertical(top: Radius.circular(20)),
-            child: AspectRatio(
-              aspectRatio: 9 / 16,
+            // Alto FIJO en vez de proporción 9/16: son capturas de celular y
+            // en una tarjeta ancha de escritorio el 9/16 las estiraba a más de
+            // 1500 px de alto, mostrando solo el encabezado enorme.
+            child: SizedBox(
+              height: isDesktop ? 380 : 300,
               child: Stack(
                 children: [
                   PageView.builder(
@@ -397,7 +415,7 @@ class _ProductsSectionState extends State<ProductsSection> {
                           onTap: () => _showImageDialog(_bellaColorImages[i]),
                           child: Image.asset(
                             _bellaColorImages[i],
-                            fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                             width: double.infinity,
                           ),
                         ),
@@ -460,22 +478,22 @@ class _ProductsSectionState extends State<ProductsSection> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Tags
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _productTag(
-                      isEn ? 'Beauty Salons' : 'Salones de Belleza',
-                      const Color(0xFFFFD600),
-                      const Color(0xFFD4A800),
+                // Tag
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFD600).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Text(
+                    isEn ? 'Beauty Salons' : 'Salones de Belleza',
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFFD4A800),
                     ),
-                    _productTag(
-                      isEn ? 'Barbershops' : 'Barberías',
-                      AppColors.ink,
-                      AppColors.ink,
-                    ),
-                  ],
+                  ),
                 ),
                 const SizedBox(height: 16),
 
@@ -527,113 +545,11 @@ class _ProductsSectionState extends State<ProductsSection> {
 
                 const SizedBox(height: 24),
 
-                // Video container - Barberías
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isEn ? 'Bella Color for Barbershops' : 'Bella Color para Barberías',
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: GestureDetector(
-                        onTap: () {
-                          // Open video in new tab
-                          html.window.open('videos/bellacolor_masculino.mp4', '_blank');
-                        },
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: AspectRatio(
-                            aspectRatio: 16 / 9,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                Image.asset(
-                                  'assets/images/barberia1.png',
-                                  fit: BoxFit.cover,
-                                ),
-                                Container(
-                                  color: Colors.black.withOpacity(0.35),
-                                ),
-                                Center(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(16),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.9),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const Icon(
-                                      Icons.play_arrow,
-                                      size: 36,
-                                      color: AppColors.ink,
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  bottom: 12,
-                                  left: 12,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 6),
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.6),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Text(
-                                      isEn ? 'Watch video' : 'Ver video',
-                                      style: GoogleFonts.inter(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 24),
-
                 // Links
                 _buildProductLink(
                   'https://bella-color.web.app/',
                   'bella-color.web.app',
                   const Color(0xFFD4A800),
-                ),
-                const SizedBox(height: 10),
-                // Instagram reel
-                MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: GestureDetector(
-                    onTap: () => _launchURL(_instagramReelUrl),
-                    child: Row(
-                      children: [
-                        const FaIcon(FontAwesomeIcons.instagram,
-                            size: 14, color: Color(0xFFE1306C)),
-                        const SizedBox(width: 8),
-                        Text(
-                          isEn ? 'Watch Reel' : 'Ver Reel',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFFE1306C),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
                 const SizedBox(height: 10),
                 _buildInstagramLink(),
@@ -654,6 +570,266 @@ class _ProductsSectionState extends State<ProductsSection> {
                   isEn
                       ? 'Hi! I want to try Bella Color free for 15 days'
                       : 'Hola! Quiero probar Bella Color por 15 días gratis',
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─── JUKE BOX (BARBERÍAS) ─────────────────────────────────
+
+  Widget _buildJukeBoxCard(bool isDesktop, bool isEn) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Carrusel con el landing propio de Juke-Box (paleta de colores).
+          ClipRRect(
+            borderRadius:
+                const BorderRadius.vertical(top: Radius.circular(20)),
+            // Alto FIJO en vez de proporción 9/16: son capturas de celular y
+            // en una tarjeta ancha de escritorio el 9/16 las estiraba a más de
+            // 1500 px de alto, mostrando solo el encabezado enorme.
+            child: SizedBox(
+              height: isDesktop ? 380 : 300,
+              child: Container(
+                color: Colors.white,
+                child: Stack(
+                  children: [
+                    PageView.builder(
+                      controller: _jukeboxController,
+                      onPageChanged: (i) => setState(() => _jukeboxPage = i),
+                      itemCount: _jukeboxImages.length,
+                      itemBuilder: (context, i) {
+                        return MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: GestureDetector(
+                            onTap: () => _showImageDialog(_jukeboxImages[i]),
+                            // contain y no cover: son capturas de pantalla, si
+                            // se recortan se pierde justo la paleta de colores.
+                            child: Image.asset(
+                              _jukeboxImages[i],
+                              fit: BoxFit.contain,
+                              width: double.infinity,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    Positioned(
+                      bottom: 12,
+                      left: 0,
+                      right: 0,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                          _jukeboxImages.length,
+                          (i) => Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            width: _jukeboxPage == i ? 24 : 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: _jukeboxPage == i
+                                  ? const Color(0xFF53466D)
+                                  : const Color(0xFF53466D).withOpacity(0.3),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Tag
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1a1a1a).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Text(
+                    isEn ? 'Barbers & lady barbers' : 'Barberías y lady barber',
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF1a1a1a),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Title
+                Text(
+                  'Juke Box Reserva',
+                  style: GoogleFonts.inter(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.ink,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  isEn ? 'Created for barbers and lady barbers' : 'Una app creada para barberos y lady barber',
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    color: AppColors.muted,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                // Description
+                Text(
+                  isEn
+                      ? 'Pick your haircut the way you used to pick a song: every service has its code, you choose it and the booking is done. Each barbershop sets its own colour, background and typeface, so no two look alike.'
+                      : 'Elegí tu corte como elegías un tema: cada servicio tiene su código, lo elegís y el turno queda. Cada barbería define su color, su fondo y su letra, así ningún local queda igual a otro.',
+                  style: GoogleFonts.inter(
+                    fontSize: 15,
+                    color: AppColors.muted,
+                    height: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Features
+                _featureItem(Icons.payment,
+                    isEn ? 'Advance payments' : 'Cobros anticipados'),
+                _featureItem(Icons.notifications_active,
+                    isEn ? 'Automatic reminders' : 'Recordatorios automáticos'),
+                _featureItem(Icons.event_available,
+                    isEn ? 'Confirmed appointments' : 'Citas confirmadas'),
+                _featureItem(Icons.style,
+                    isEn ? 'Breaking Bad aesthetic' : 'Estética Breaking Bad'),
+                _featureItem(Icons.music_note,
+                    isEn ? 'Music & vibe integrated' : 'Música y ambiente integrado'),
+
+                const SizedBox(height: 24),
+
+                // Manual guide
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1a1a1a).withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                        color: const Color(0xFF1a1a1a).withOpacity(0.2)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.description,
+                              size: 20,
+                              color: const Color(0xFF1a1a1a).withOpacity(0.7)),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              isEn
+                                  ? 'Complete Barbershop Guide'
+                                  : 'Guía Completa de Barbería',
+                              style: GoogleFonts.inter(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        isEn
+                            ? 'Download the manual to understand how to set up your barbershop system'
+                            : 'Descargá el manual para entender cómo configurar tu sistema de barbería',
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          color: AppColors.muted,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: GestureDetector(
+                          onTap: () {
+                            html.window.open(
+                                'assets/images/manual_barberia.pdf', '_blank');
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.download,
+                                  size: 16,
+                                  color: const Color(0xFF1a1a1a)),
+                              const SizedBox(width: 6),
+                              Text(
+                                isEn ? 'Download PDF' : 'Descargar PDF',
+                                style: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF1a1a1a),
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Link
+                _buildProductLink(
+                  'https://juke-box-reserva.web.app/',
+                  'juke-box-reserva.web.app',
+                  const Color(0xFF1a1a1a),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Hecho en Argentina
+                _buildMadeInArgentina(isEn),
+
+                const SizedBox(height: 20),
+
+                // CTA - 15 días gratis
+                _buildFreeTrial(
+                  isEn ? 'Try 15 days free' : 'Probá 15 días gratis',
+                  isEn
+                      ? 'Set up your staff, services, and style your barbershop. Programación JJ will activate your link.'
+                      : 'Configurá tu personal, servicios y estiliza tu barbería. Programación JJ te activa el link.',
+                  isEn
+                      ? 'Hi! I want to try Juke Box Reserva free for 15 days'
+                      : 'Hola! Quiero probar Juke Box Reserva por 15 días gratis',
                 ),
               ],
             ),

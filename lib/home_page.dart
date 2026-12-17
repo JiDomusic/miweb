@@ -23,7 +23,7 @@ class _HomePageState extends State<HomePage> {
   int _hoveredProject = -1;
 
   static const _whatsappUrl = 'https://wa.me/5493413363551';
-  static const _instagramUrl = 'https://www.instagram.com/programacionjj';
+  static const _instagramUrl = 'https://www.instagram.com/programacion_jj';
   static const _demoUrl = 'https://bella-color.web.app';
   static const _presupuestoText = 'Hola! Quiero un presupuesto para mi salón/barbería';
 
@@ -44,6 +44,8 @@ class _HomePageState extends State<HomePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeroSection(isDesktop, isEn),
+                    _buildAboutSection(isDesktop, isEn),
+                    _buildTestimonialsSection(isDesktop, isEn),
                     ProductsSection(isDesktop: isDesktop, isEn: isEn),
                     _buildServicesSection(isDesktop, isEn),
                     _buildPricingSection(isDesktop, isEn),
@@ -285,6 +287,297 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  Widget _buildAboutSection(bool isDesktop, bool isEn) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: isDesktop ? 60 : 24,
+        vertical: isDesktop ? 100 : 60,
+      ),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            isEn ? 'WHO WE ARE' : 'QUIÉNES SOMOS',
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.muted,
+              letterSpacing: 2,
+            ),
+          ),
+          SizedBox(height: isDesktop ? 40 : 24),
+          if (isDesktop)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isEn
+                            ? 'Built on friendship and the spirit of cooperation'
+                            : 'Nacidos de la amistad y el espíritu del cooperativismo',
+                        style: GoogleFonts.inter(
+                          fontSize: 32,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                          letterSpacing: -0.5,
+                          height: 1.2,
+                        ),
+                      ),
+                      SizedBox(height: 32),
+                      Text(
+                        isEn
+                            ? 'Programación JJ is born from the belief that things work better when we work together. We are freelance developers specialized in creating business management systems—not generic software, but real solutions tailored to each client.\n\nWe engage directly with you, listen to your needs, and build systems that actually solve your problems. You get real, accessible support: we talk, we understand your processes, and we walk with you every step of the way. Your peace of mind is our priority.\n\nWe maintain the security standards your business requires, combining professional tools, hands-on experience, and AI technology to create systems that grow with you. We work with clients ready to organize themselves and improve their operations—because a great system is a partnership between technology and genuine commitment.'
+                            : 'Programación JJ nace de la amistad y el espíritu del cooperativismo. Creemos que las cosas salen mejor cuando trabajamos juntos, y queremos traer esa filosofía a nuestros clientes.\n\nSomos freelancers especializados en sistemas de gestión para negocios. No creamos software genérico: nos acercamos a cada cliente, escuchamos sus necesidades, y desarrollamos soluciones personalizadas que realmente funcionan.\n\nTe ofrecemos soporte real y accesible. No es un ticket en un formulario: nos contactamos, hablamos, entendemos tus procesos y te acompañamos en el camino. Para nosotros, tu tranquilidad es prioritaria.\n\nCumplimos con los estándares de seguridad necesarios para proteger tu negocio y tus datos. Combinamos herramientas profesionales, experiencia real y tecnología de IA para construir sistemas que escalan con tu empresa. Trabajamos con clientes dispuestos a organizarse, a mejorar sus procesos. Porque un buen sistema es una alianza entre la tecnología y el compromiso de hacerlo bien.',
+                        style: GoogleFonts.inter(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.muted,
+                          height: 1.8,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 60),
+                Expanded(
+                  flex: 1,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      height: 400,
+                      color: AppColors.accentSoft,
+                      child: Image.asset(
+                        'assets/images/team_working.jpg',
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: AppColors.accentSoft,
+                            child: Center(
+                              child: Icon(Icons.image, size: 80, color: AppColors.muted),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isEn
+                      ? 'Built on friendship and the spirit of cooperation'
+                      : 'Nacidos de la amistad y el espíritu del cooperativismo',
+                  style: GoogleFonts.inter(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
+                    letterSpacing: -0.5,
+                    height: 1.2,
+                  ),
+                ),
+                SizedBox(height: 24),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'assets/images/team_working.jpg',
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: 300,
+                  ),
+                ),
+                SizedBox(height: 24),
+                Text(
+                  isEn
+                      ? 'Programación JJ is born from the belief that things work better when we work together. We are freelance developers specialized in creating business management systems—not generic software, but real solutions tailored to each client.\n\nWe engage directly with you, listen to your needs, and build systems that actually solve your problems. You get real, accessible support: we talk, we understand your processes, and we walk with you every step of the way. Your peace of mind is our priority.\n\nWe maintain the security standards your business requires, combining professional tools, hands-on experience, and AI technology to create systems that grow with you. We work with clients ready to organize themselves and improve their operations—because a great system is a partnership between technology and genuine commitment.'
+                      : 'Programación JJ nace de la amistad y el espíritu del cooperativismo. Creemos que las cosas salen mejor cuando trabajamos juntos, y queremos traer esa filosofía a nuestros clientes.\n\nSomos freelancers especializados en sistemas de gestión para negocios. No creamos software genérico: nos acercamos a cada cliente, escuchamos sus necesidades, y desarrollamos soluciones personalizadas que realmente funcionan.\n\nTe ofrecemos soporte real y accesible. No es un ticket en un formulario: nos contactamos, hablamos, entendemos tus procesos y te acompañamos en el camino. Para nosotros, tu tranquilidad es prioritaria.\n\nCumplimos con los estándares de seguridad necesarios para proteger tu negocio y tus datos. Combinamos herramientas profesionales, experiencia real y tecnología de IA para construir sistemas que escalan con tu empresa. Trabajamos con clientes dispuestos a organizarse, a mejorar sus procesos. Porque un buen sistema es una alianza entre la tecnología y el compromiso de hacerlo bien.',
+                  style: GoogleFonts.inter(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.muted,
+                    height: 1.8,
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTestimonialsSection(bool isDesktop, bool isEn) {
+    final testimonials = [
+      {
+        'name': 'Estética',
+        'role': isEn ? 'Beauty Salon Owner' : 'Dueña de Salón de Belleza',
+        'text': isEn
+            ? 'Exceptional service and support. The system has transformed how we manage our salon.'
+            : 'Servicio y soporte excepcional. El sistema transformó cómo gestionamos nuestro salón.',
+        'rating': 5,
+      },
+      {
+        'name': 'Bella Color',
+        'role': isEn ? 'Salon Manager' : 'Gerenta de Salón',
+        'text': isEn
+            ? 'Professional, responsive, and truly understands our business needs. Highly recommended.'
+            : 'Profesional, responsivo y entiende realmente nuestras necesidades. Muy recomendado.',
+        'rating': 5,
+      },
+      {
+        'name': 'Reservas JJ',
+        'role': isEn ? 'Restaurant Owner' : 'Dueño de Restaurante',
+        'text': isEn
+            ? 'Great support and attention to detail. We got our system up and running smoothly.'
+            : 'Excelente soporte y atención al detalle. Nuestro sistema está funcionando perfectamente.',
+        'rating': 5,
+      },
+      {
+        'name': 'Alaía',
+        'role': isEn ? 'Laser Clinic Manager' : 'Gerenta de Clínica Láser',
+        'text': isEn
+            ? 'They truly care about their clients. Every detail is handled with professionalism.'
+            : 'Realmente se preocupan por sus clientes. Cada detalle es manejado con profesionalismo.',
+        'rating': 5,
+      },
+      {
+        'name': 'Billetera JJ',
+        'role': isEn ? 'Fintech User' : 'Usuario de Fintech',
+        'text': isEn
+            ? 'Clear, intuitive interface and responsive team. Exactly what we needed.'
+            : 'Interfaz clara, intuitiva y equipo responsivo. Exactamente lo que necesitábamos.',
+        'rating': 5,
+      },
+      {
+        'name': 'Laplace',
+        'role': isEn ? 'Educational Institution' : 'Institución Educativa',
+        'text': isEn
+            ? 'Professional development partners who truly understand educational needs.'
+            : 'Socios de desarrollo profesional que entienden las necesidades educativas.',
+        'rating': 5,
+      },
+    ];
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: isDesktop ? 60 : 24,
+        vertical: isDesktop ? 100 : 60,
+      ),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            isEn ? 'TESTIMONIALS' : 'TESTIMONIOS',
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.muted,
+              letterSpacing: 2,
+            ),
+          ),
+          SizedBox(height: isDesktop ? 40 : 24),
+          GridView.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: isDesktop ? 3 : 1,
+              crossAxisSpacing: 20,
+              mainAxisSpacing: 20,
+              childAspectRatio: isDesktop ? 3.0 : 3.2,
+            ),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: testimonials.length,
+            itemBuilder: (context, index) {
+              final testimonial = testimonials[index];
+              return _buildTestimonialCard(testimonial, isEn);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTestimonialCard(Map<String, dynamic> testimonial, bool isEn) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: List.generate(5, (i) {
+                    return Icon(
+                      Icons.star_rounded,
+                      size: 12,
+                      color: i < testimonial['rating'] ? Colors.amber : AppColors.border,
+                    );
+                  }),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  testimonial['text'],
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.muted,
+                    height: 1.3,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                testimonial['name'],
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.ink,
+                ),
+              ),
+              Text(
+                testimonial['role'],
+                style: GoogleFonts.inter(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.muted,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildServicesSection(bool isDesktop, bool isEn) {
     final services = [
       {
@@ -410,7 +703,7 @@ class _HomePageState extends State<HomePage> {
       {
         'icon': FontAwesomeIcons.briefcase,
         'title': isEn ? 'Hourly Work' : 'Trabajo por Hora',
-        'price': 'USD 25',
+        'price': 'USD 30',
         'period': isEn ? '/hour' : '/hora',
         'desc': isEn ? 'Perfect for consultations and small tasks' : 'Perfecto para consultas y tareas pequeñas',
       },
@@ -570,12 +863,6 @@ class _HomePageState extends State<HomePage> {
         'desc': isEn ? 'Student enrollment & fee management' : 'Inscripciones y gestión de cuotas',
         'url': 'https://laplace-web.web.app/',
         'tag': isEn ? 'Education' : 'Educación',
-      },
-      {
-        'title': 'SODITA',
-        'desc': isEn ? 'Restaurant reservation platform' : 'Plataforma de reservas gastronómicas',
-        'url': 'https://sodita.com.ar',
-        'tag': isEn ? 'Business' : 'Negocio',
       },
       {
         'title': 'Luján Allemand',

@@ -33,12 +33,12 @@ class ProyectosPage extends StatelessWidget {
             'image': 'assets/images/bellacolor_promo_new.jpg',
           },
           {
-            'title': 'Alaía',
+            'title': 'Musa Studio',
             'description': isEn
-                ? 'Laser hair removal booking system with session tracking and zone-based management.'
-                : 'Sistema de reservas para depilación láser con seguimiento de sesiones y gestión por zonas.',
-            'technologies': ['Flutter Web', 'Supabase', isEn ? 'Payments' : 'Pagos'],
-            'url': 'https://alaia-depilacion.web.app',
+                ? 'Beauty & Barber salon using Bella Color system. Offering haircuts, treatments, makeup and beauty services in Rosario.'
+                : 'Salón de belleza y barbería usando Bella Color. Ofreciendo cortes, tratamientos, maquillaje y servicios de belleza en Rosario.',
+            'technologies': ['Bella Color', isEn ? 'Real-time Bookings' : 'Reservas en Tiempo Real', isEn ? 'Staff Management' : 'Gestión de Personal'],
+            'url': 'https://bella-color.web.app/musa_studio',
             'category': isEn ? 'Beauty & Salons' : 'Belleza & Salones',
             'image': 'assets/images/bellacolor3.jpg',
           },
@@ -63,16 +63,6 @@ class ProyectosPage extends StatelessWidget {
             'url': 'https://billetera-2026.web.app',
             'category': isEn ? 'Finance' : 'Finanzas',
             'image': 'assets/images/billetera_nuevo.jpg',
-          },
-          {
-            'title': 'AppFirmas FlashCash',
-            'description': isEn
-                ? 'Mobile app wrapper for digital signatures, document scanning, and verification workflows.'
-                : 'App móvil para firmas digitales, escaneo de documentos y flujos de verificación.',
-            'technologies': ['Flutter', 'WebView', isEn ? 'Camera' : 'Cámara'],
-            'url': null,
-            'category': isEn ? 'Finance' : 'Finanzas',
-            'image': 'assets/images/bellacolor_vertical.png',
           },
           // Education
           {
@@ -116,16 +106,6 @@ class ProyectosPage extends StatelessWidget {
             'category': isEn ? 'Business' : 'Negocio',
             'image': 'assets/images/kraken.jpg',
           },
-          {
-            'title': 'Dietética Centro',
-            'description': isEn
-                ? 'Web service for health food stores in Argentina.'
-                : 'Servicio web para dietéticas en Argentina.',
-            'technologies': ['Flutter Web', 'Firebase', 'UI/UX'],
-            'url': 'https://dietetica-centro.web.app/',
-            'category': isEn ? 'Business' : 'Negocio',
-            'image': 'assets/images/dietetica.png',
-          },
           // Portfolio & Creative
           {
             'title': 'Luján Allemand',
@@ -135,7 +115,7 @@ class ProyectosPage extends StatelessWidget {
             'technologies': ['Flutter Web', 'Firebase', isEn ? 'Gallery' : 'Galería'],
             'url': 'https://lujan-allemand.web.app',
             'category': 'Portfolio',
-            'image': 'assets/images/laplace.jpg',
+            'image': 'assets/images/lujan.jpg',
           },
           {
             'title': 'Emiliana Arias',
@@ -155,7 +135,7 @@ class ProyectosPage extends StatelessWidget {
             'technologies': [isEn ? 'Web Development' : 'Desarrollo Web', isEn ? 'Gallery' : 'Galería', 'Video'],
             'url': 'https://www.puntorojoproductora.com.ar/',
             'category': isEn ? 'Creative' : 'Creativo',
-            'image': 'assets/images/puntorojoproductora.jpg',
+            'image': 'assets/images/emiliana.jpg',
           },
         ];
 
@@ -332,21 +312,26 @@ class ProyectosPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: AppColors.accentSoft,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            child: Text(
-                              project['category'],
-                              style: GoogleFonts.inter(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.ink,
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: AppColors.accentSoft,
+                                borderRadius: BorderRadius.circular(100),
+                              ),
+                              child: Text(
+                                project['category'],
+                                style: GoogleFonts.inter(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.ink,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ),
+                          const SizedBox(width: 8),
                           const Icon(Icons.north_east, size: 14, color: AppColors.muted),
                         ],
                       ),
